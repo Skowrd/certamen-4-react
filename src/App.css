@@ -55,6 +55,13 @@ body {
   background: #dc2626;
 }
 
+.counter {
+  margin-bottom: 0.9rem;
+  text-align: right;
+  font-weight: 600;
+  color: #475569;
+}
+
 .item-list {
   list-style: none;
   padding: 0;

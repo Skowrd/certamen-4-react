@@ -12,7 +12,10 @@ function App() {
     event.preventDefault()
 
     const value = inputValue.trim()
-    if (!value) return
+    if (!value) {
+      alert('Por favor ingresa un elemento válido.')
+      return
+    }
 
     if (editingIndex !== null) {
       setItems((currentItems) =>
@@ -34,6 +37,10 @@ function App() {
   }
 
   const handleDelete = (index) => {
+    const shouldDelete = window.confirm('¿Estás seguro de eliminar este elemento?')
+
+    if (!shouldDelete) return
+
     setItems((currentItems) => currentItems.filter((_, itemIndex) => itemIndex !== index))
     if (editingIndex === index) {
       setEditingIndex(null)
@@ -50,6 +57,7 @@ function App() {
         onSubmit={handleSubmit}
         editing={editingIndex !== null}
       />
+      <div className="counter">Total: {items.length}</div>
       <ul className="item-list">
         {items.map((item, index) => (
           <Item
