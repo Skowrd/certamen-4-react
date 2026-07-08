@@ -55,6 +55,20 @@ body {
   background: #dc2626;
 }
 
+.btn-clear {
+  background: #64748b;
+}
+
+.toolbar {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.search-input {
+  margin: 0;
+}
+
 .counter {
   margin-bottom: 0.9rem;
   text-align: right;
@@ -85,7 +99,33 @@ body {
   padding-bottom: 0;
 }
 
-.item span {
+.item-content {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1;
+  cursor: pointer;
+}
+
+.item-checkbox {
+  accent-color: #4f46e5;
+}
+
+.item-text {
   color: #374151;
   word-break: break-word;
+}
+
+.item-text.completed {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.item-completed {
+  opacity: 0.8;
+}
+
+.item-actions {
+  display: flex;
+  gap: 0.5rem;
 }

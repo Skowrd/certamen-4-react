@@ -1,10 +1,18 @@
 import './App.css'
 
-function Item({ item, onEdit, onDelete }) {
+function Item({ item, onEdit, onDelete, onToggleComplete }) {
   return (
-    <li className="item">
-      <span>{item}</span>
-      <div>
+    <li className={`item ${item.completed ? 'item-completed' : ''}`}>
+      <label className="item-content">
+        <input
+          className="item-checkbox"
+          type="checkbox"
+          checked={item.completed}
+          onChange={onToggleComplete}
+        />
+        <span className={`item-text ${item.completed ? 'completed' : ''}`}>{item.text}</span>
+      </label>
+      <div className="item-actions">
         <button className="btn btn-edit" type="button" onClick={onEdit}>
           Editar
         </button>
